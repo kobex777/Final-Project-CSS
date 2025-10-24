@@ -1,0 +1,91 @@
+/* reset (keep yours) */
+* { box-sizing: border-box; margin:0; padding:0; }
+
+/* responsive images */
+#landing-image, #image-div2, #image-div3, #image-div4 {
+  width: 70%;
+  height: auto;        /* preserve aspect ratio */
+  display: block;
+  max-width: 900px;    /* optional: prevent huge images */
+}
+
+/* header - keep yours or tweak */
+header {
+  background-color:#000;
+  color:#fff;
+  padding:10px;
+}
+header >a{
+  color:#fff;
+  text-decoration: none;
+  font-size: 1.2rem;
+  margin:0 0 0 7%;
+}
+header >h1{
+  display:inline-block;
+
+}
+
+/* each image block: remove top offsets, keep relative for overlay */
+#parent1, #parent2, #parent3, #parent4 {
+  position: relative;  /* establishes containing block for absolute overlays */
+  width: 70%;          /* center and constrain */
+  max-width: 1000px;
+  margin: 3rem auto;   /* vertical spacing and center horizontally */
+  /* remove width:120% and height:120% and remove top:... */
+}
+
+/* overlay text (absolute inside parent) */
+ #child3, #child4, #child2, #child2-anchor, #child3-anchor,#child4-anchor {
+  position: absolute;  /* keep overlays absolute */
+  left: 65%;
+  bottom: 15%;
+  z-index: 10;
+  color: #fff;
+  background: rgba(0,0,0,0.4);
+  padding: .5rem;
+  border-radius: 4px;
+  font-size: clamp(0.95rem, 1.6vw, 1.6rem);
+  width: 40%;
+}
+#text-container{
+  position: absolute;  /* keep overlays absolute */
+  left: 65%;
+  bottom: 15%;
+  z-index: 10;
+
+}
+.child1{
+  color: #fff;
+  background: rgba(0,0,0,0.4);
+  padding: .5rem;
+  border-radius: 4px;
+  font-size: clamp(0.75rem, 1.3vw, 1.3rem);
+  margin-bottom: 1rem;
+  width: fit-content;
+  line-height: 2.45;
+
+}
+#child2{
+  bottom:20%;
+}
+#child3-anchor, #child4-anchor {
+  bottom: 5%;
+}
+#child2-anchor {
+  bottom: -5%;
+}
+/* footer - DO NOT push with top; stick to normal flow */
+footer {
+  background-color:#000;
+  color:#fff;
+  padding:10px;
+  text-align:center;
+  position: static; /* default — important: remove top/absolute */
+  margin: 0;
+}
+#middle-div{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
