@@ -1,8 +1,17 @@
 /* reset (keep yours) */
-* { box-sizing: border-box; margin:0; padding:0; }
+* { box-sizing: border-box; margin:0; padding:0;
+  font-family: 'Figtree', sans-serif;
+}
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  padding: 0;
+}
 
+#cursive-font > h1{
+  font-family: 'Abhaya Libre SemiBold', serif;
+}
 /* responsive images */
-#landing-image, #image-div2, #image-div3, #image-div4 {
+#landing-image, #image-div2, #image-div3, #image-div4{
   width: 70%;
   height: auto;        /* preserve aspect ratio */
   display: block;
@@ -11,32 +20,38 @@
 
 /* header - keep yours or tweak */
 header {
-  background-color:#000;
+background-color: rgb(53 162 212);
   color:#fff;
   padding:10px;
+  position: fixed;
+  z-index: 100000;
+  width: 100%;
+  top: 0;
+  left: 0;
 }
-header >a{
+main{
+  margin-top: 4rem;
+}
+.header-anchor{
   color:#fff;
   text-decoration: none;
   font-size: 1.2rem;
-  margin:0 0 0 7%;
-}
-header >h1{
+  margin:auto 5%;
   display:inline-block;
-
 }
+
 
 /* each image block: remove top offsets, keep relative for overlay */
 #parent1, #parent2, #parent3, #parent4 {
   position: relative;  /* establishes containing block for absolute overlays */
   width: 70%;          /* center and constrain */
   max-width: 1000px;
-  margin: 3rem auto;   /* vertical spacing and center horizontally */
-  /* remove width:120% and height:120% and remove top:... */
+  margin: 10rem auto 10rem 17%;   /* vertical spacing and center horizontally */
 }
 
+
 /* overlay text (absolute inside parent) */
- #child3, #child4, #child2, #child2-anchor, #child3-anchor,#child4-anchor {
+#child2, #child3, #child4, #child2-anchor, #child3-anchor,#child4-anchor {
   position: absolute;  /* keep overlays absolute */
   left: 65%;
   bottom: 15%;
@@ -46,46 +61,180 @@ header >h1{
   padding: .5rem;
   border-radius: 4px;
   font-size: clamp(0.95rem, 1.6vw, 1.6rem);
-  width: 40%;
+  width: fit-content;
 }
-#text-container{
-  position: absolute;  /* keep overlays absolute */
-  left: 65%;
-  bottom: 15%;
+.lorem {
+  position: absolute;
+  right: -6%;
+  left: auto;
+  bottom: 21%;
+  width: min(45%, 30ch);
   z-index: 10;
-
+  color: black;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: clamp(0.6375rem, 1.105vw, 1.105rem);
+  line-height: 1.7;
 }
-.child1{
+#text-container,#text-container2,#text-container3,#text-container4{
+  position: absolute;  /* keeping overlays absolute */
+  left: 65%;
+  bottom: 18%;
+  z-index: 10;
+}
+#text-container2,#text-container3,#text-container4{ /*Positioning for NON-landing image's TEXT CONTAINERS*/
+  bottom: 45%;
+}
+.child1,.child2,.child3,.child4{  /* CLASSES for each sentence divs style */
   color: #fff;
-  background: rgba(0,0,0,0.4);
-  padding: .5rem;
+  background: rgb(47, 163, 101);
+  padding: .1rem;
   border-radius: 4px;
-  font-size: clamp(0.75rem, 1.3vw, 1.3rem);
+  font-size: clamp(1.125rem, 1.95vw, 1.95rem);
   margin-bottom: 1rem;
   width: fit-content;
   line-height: 2.45;
+}
+.child1{  /* change font size for only landing image SMALLER*/
+  font-size: clamp(0.8625rem, 1.495vw, 1.495rem);
 
+  width: fit-content;
 }
-#child2{
-  bottom:20%;
+#child1-fulltext{ /*Paragraph for landing image*/
+  position:relative;
+  background:none;
+  color:black;
+  line-height: 1.75;
+  left:3.5rem
 }
-#child3-anchor, #child4-anchor {
-  bottom: 5%;
+.child2,.child3,.child4{ /* NON-landing images font sizes BIGGER */
+  font-size: clamp(1.125rem, 1.95vw, 1.95rem); /*1.5X*/
+  line-height: 1.75;
+  margin-bottom: 0.5rem;
+  padding: .1rem;
 }
-#child2-anchor {
-  bottom: -5%;
+
+#child3-anchor, #child4-anchor,#child2-anchor {
+  left: 72.5%;
+  bottom: 1%;
+  font-size: clamp(0.9rem, 1.56vw, 1.56rem);
+  background-color: rgb(113, 87, 158);
 }
-/* footer - DO NOT push with top; stick to normal flow */
-footer {
-  background-color:#000;
+#child2-anchor > a>p, #child3-anchor > a>p, #child4-anchor > a>p {
   color:#fff;
-  padding:10px;
-  text-align:center;
-  position: static; /* default — important: remove top/absolute */
-  margin: 0;
+  text-decoration: none;
+  display:inline-block;
 }
 #middle-div{
   display: flex;
   justify-content: center;
   align-items: center;
+  background-color:lightslategrey;
+  padding: 2rem;
+  font-size: clamp(1.125rem, 1.95vw, 1.95rem);
 }
+
+/* footer - DO NOT push with top; stick to normal flow */
+footer {
+  background: none;
+  color:#fff;
+  padding:10px;
+  text-align:center;
+  position: static; /* default — important: remove top/absolute */
+}
+
+/*ABOUT PAGE STARTS HERE---------------------------------------------------------------------------*/
+
+.text-about{
+  position:relative;
+  display: inline-block;
+  background-color: cornflowerblue;
+  color: white;
+  margin-left:2rem;
+  top:12rem;
+  font-size: clamp(0.8625rem, 1.495vw, 1.495rem);
+  padding:40px 10px;
+  border-radius:10px;
+  border: 2px solid black;
+}
+#text-about1{
+  margin-top: 10rem;
+}
+.img-about > img{
+  width:37%;
+  margin-left:55%;
+}
+#img-about1{
+  margin-top:0;
+  z-index: 10;
+}
+
+/*starts landing image*/
+#gif-about {
+  position: absolute;
+  right: 10%;
+  top: 11%;
+  background-color: black;
+  padding: 10px;
+}
+#background-about{
+  background-color: lightslategrey;
+  padding-top: 1px;
+}
+#parent1-about{
+  position:relative;
+  margin-left:21%;
+  margin-top: 10rem;
+}
+#welcome-about{ /*IMAGE LANDING*/
+}
+#text-container-about{
+  position:absolute;
+  left: 34rem;
+  bottom: 23rem;
+}
+.child1-about{  /* CLASSES for each sentence divs style */
+  color: #fff;
+  background: cadetblue;
+  padding: .1rem;
+  border-radius: 4px;
+  font-size: clamp(1.125rem, 1.95vw, 1.95rem);
+  margin-bottom: 1rem;
+  width: fit-content;
+  line-height: 2.45;
+}
+#child1-fulltext-about { /*Paragraph for landing image*/
+  position: relative;
+  background-color: black;
+  line-height: 1.75;
+  left: 33rem;
+  bottom:5rem;
+  font-size: clamp(0.8625rem, 1.495vw, 1.495rem);
+  z-index: 100;
+  color:white;
+}
+
+/*------------PROJECTS STARTS HERE---------------------*/
+.proj-img{
+  display: inline-block;
+  position:relative;
+}
+.proj-img > figure > img{
+  width: 40%;
+  height: auto;        /* preserve aspect ratio */
+  display: inline-block;
+  max-width: 900px;    /* optional: prevent huge images */
+}
+#proj-img3,#proj-img4{
+}
+/*------------CONTACT STARTS HERE---------------------*/
+.form-container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: darkgray;
+}
+
